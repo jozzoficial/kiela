@@ -222,6 +222,50 @@
 a.chip { color: var(--c-primary); transition: background-color 0.15s, color 0.15s; }
 a.chip:hover { background: var(--c-primary); color: var(--c-on-primary); }
 
+.msg__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  padding-top: var(--space-xs);
+}
+.action-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--c-surface-high);
+  background: var(--c-surface-low);
+  color: var(--c-text-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+  line-height: 1.2;
+}
+.action-chip:hover {
+  background: var(--c-surface-high);
+  color: var(--c-primary-strong);
+  border-color: var(--c-outline-soft);
+}
+.action-chip .icon {
+  font-size: 1rem;
+}
+.action-chip--whatsapp {
+  color: #00796b;
+}
+.action-chip--whatsapp:hover {
+  background: #e8f5e9;
+  border-color: #a5d6a7;
+  color: #1b5e20;
+}
+.action-chip--success {
+  background: #e6f4ea;
+  color: #137333;
+  border-color: #a8dab5;
+}
+
 .feedback { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); padding-top: var(--space-xs); }
 .feedback__label { font-size: 0.75rem; color: var(--c-text-soft); }
 .feedback__actions { display: flex; gap: var(--space-sm); }
