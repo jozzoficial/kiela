@@ -20,6 +20,9 @@
   var statusPill = document.getElementById("agent-status");
   var statusText = document.getElementById("agent-status-text");
 
+  var DEFAULT_PLACEHOLDER = input.getAttribute("placeholder") || "Escreva aqui a sua dúvida sobre sintomas ou prevenção...";
+  var BUSY_PLACEHOLDER = "Aguarde a resposta do Kiela AI...";
+
   var STATUS_TEXT = {
     demo: "Modo de demonstração",
     connecting: "A ligar ao assistente...",
@@ -64,6 +67,8 @@
   }
 
   function refreshControls() {
+    input.disabled = state.busy;
+    input.placeholder = state.busy ? BUSY_PLACEHOLDER : DEFAULT_PLACEHOLDER;
     sendButton.disabled = state.busy;
     newChatButton.disabled = state.busy;
     form.setAttribute("aria-busy", String(state.busy));
