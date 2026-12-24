@@ -16,19 +16,11 @@
       d.el("div", { className: "welcome__head" },
         d.el("div", { className: "icon-tile icon-tile--solid" }, d.icon("health_and_safety", "icon--lg")),
         d.el("div", {},
-          d.el("div", { className: "welcome__title-row" },
-            d.el("span", { className: "welcome__name", text: "Kiela AI" }),
-            d.el("span", { className: "welcome__tag", text: "Triagem" })
-          ),
-          d.el("p", { className: "welcome__text", text: "Olá, sou o Kiela AI. Em que posso ajudar hoje com dúvidas sobre saúde ou epidemias?" })
+          d.el("span", { className: "welcome__name", text: "Olá, sou o Kiela AI" }),
+          d.el("p", { className: "welcome__text", text: "Escreva a sua dúvida abaixo ou escolha um exemplo:" })
         )
       ),
-      d.el("div", { className: "welcome__note" }, d.icon("info", "icon--md"),
-        d.el("p", {}, "Serviço automatizado baseado em recomendações de saúde pública da ",
-          d.el("strong", { text: "OMS" }), " e do ", d.el("strong", { text: "Ministério da Saúde de Angola" }), ".")),
-      d.el("div", {},
-        d.el("span", { className: "welcome__label", text: "Perguntas frequentes:" }),
-        d.el("div", { className: "suggestions" }, buttons))
+      d.el("div", { className: "suggestions" }, buttons)
     );
   };
 })(window);

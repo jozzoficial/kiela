@@ -95,8 +95,8 @@
       // Converte tags simples de formatação
       .replace(/&lt;b&gt;(.*?)&lt;\/b&gt;/gi, "<strong>$1</strong>")
       .replace(/&lt;i&gt;(.*?)&lt;\/i&gt;/gi, "<em>$1</em>")
-      // Converte marcadores de lista após quebra de linha em marcadores visuais elegantes (•)
-      .replace(/(^|<br\s*\/?>)\s*[-*]\s+/gi, "$1• ")
+      // Converte marcadores de lista após quebra de linha em traços limpos
+      .replace(/(^|<br\s*\/?>)\s*[-*•]\s+/gi, "$1– ")
       .replace(/\*\*\*(.+?)\*\*\*/g, "<strong><em>$1</em></strong>")
       .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
       .replace(/(^|[^\*])\*([^\*\n]+?)\*(?!\*)/g, "$1<em>$2</em>")
@@ -247,8 +247,8 @@
         continue;
       }
 
-      // Listas de marcas (- ou *)
-      var ulMatch = line.match(/^(\s*)[-*+]\s+(.+)$/);
+      // Listas de marcas (-, *, • ou –)
+      var ulMatch = line.match(/^(\s*)[-*+•–—]\s+(.+)$/);
       if (ulMatch) {
         flushPara();
         closeTable();
